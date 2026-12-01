@@ -159,9 +159,14 @@ function swap(uint256) external {           // el contrato del atacante
 `test_Reentrancy_MinteaParticipacionesDeMas`: el atacante arranca con USD 600 y termina
 con **USD 608,57** (`assertApproxEqAbs`).
 
+| Escenario | Vulnerable | Arreglado |
+|---|---|---|
+| Depósito normal de 0,2 WETH (uso legítimo) | Anda | Anda |
+| Dos depósitos de 0,2 WETH, el segundo reentrando desde `swap` | **El ataque anda** | **Revierte** |
+
 <div class="demo">
 
-**Demo:** `cd tp/ethereum && forge test --match-contract LibertiVaultVulnerable -vv`
+**Demo:** `cd tp/ethereum && forge test -vv`
 
 </div>
 

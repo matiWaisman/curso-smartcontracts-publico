@@ -135,6 +135,15 @@ function exit() external nonReentrant { ... }
 
 El resto del contrato queda igual. El lock va en las dos funciones porque comparten estado. Si solo protegiéramos `deposit`, un swapper malicioso que ya tenga participaciones podría llamar a `exit` durante el swap de otra persona. En ese momento el vault ya tiene los WETH de su depósito pero todavía no emitió las participaciones nuevas, así que el swapper se lleva parte de ese depósito y quien depositó recibe menos de lo que le corresponde.
 
+#### Verificación
+
+Cada versión tiene su propio archivo de tests, con el mismo atacante y los mismos montos, y el resultado se da vuelta:
+
+| Escenario | `LibertiVaultVulnerable` | `LibertiVaultFixed` |
+| --- | --- | --- |
+| Depósito normal de 0,2 WETH (uso legítimo) | Anda | Anda |
+| Dos depósitos de 0,2 WETH, el segundo reentrando desde `swap` | El ataque anda | Revierte |
+
 #### Impacto en el uso
 
 El lock prohíbe que, mientras el vault le cede el control al swapper, alguien vuelva a llamar a `deposit` o a `exit`. No encontramos un caso legítimo para eso: el swapper solo tiene que recibir WETH y entregar USDT.

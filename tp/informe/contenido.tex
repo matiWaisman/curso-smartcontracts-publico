@@ -73,6 +73,28 @@ persona. En ese momento el vault ya tiene los WETH de su depósito pero todavía
 emitió las participaciones nuevas, así que el swapper se lleva parte de ese
 depósito y quien depositó recibe menos de lo que le corresponde.
 
+\subsubsection{Verificación}
+
+Cada versión tiene su propio archivo de tests, con el mismo atacante y los mismos
+montos, y el resultado se da vuelta:
+
+\begin{center}
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.05}\small
+\arrayrulecolor{linea}
+\begin{tabular}{P{100mm}P{22mm}P{22mm}}
+\rowcolor{azul}
+\color{white}\bfseries Escenario
+ & \color{white}\bfseries Vulnerable
+ & \color{white}\bfseries Arreglado \\
+Depósito normal de 0,2 WETH (uso legítimo) & Anda & Anda \\
+\midrule
+Dos depósitos de 0,2 WETH, el segundo reentrando desde \codigo{swap}
+ & El ataque anda & Revierte \\
+\bottomrule
+\end{tabular}
+\end{center}
+
 \subsubsection{Impacto en el uso}
 
 El lock prohíbe que, mientras el vault le cede el control al swapper, alguien

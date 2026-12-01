@@ -184,7 +184,17 @@ function swap(uint256) external {           // el contrato del atacante
   \texttt{test\_Reentrancy\_MinteaParticipacionesDeMas}: el atacante arranca con
   USD 600 y termina con \textbf{USD 608,57} (\texttt{assertApproxEqAbs}).
 
-  \demo{cd tp/ethereum \&\& forge test --match-contract LibertiVaultVulnerable -vv}
+  \medskip
+  \centering\small
+  \begin{tabular}{lll}
+    \cabecera \tcol{Escenario} & \tcol{Vulnerable} & \tcol{Arreglado} \\
+    Depósito normal de 0,2 WETH (uso legítimo) & Anda & Anda \\
+    Dos depósitos de 0,2 WETH, el segundo reentrando desde \texttt{swap} & \textbf{El ataque anda} & \textbf{Revierte} \\
+    \bottomrule
+  \end{tabular}
+
+  \raggedright\normalsize
+  \demo{cd tp/ethereum \&\& forge test -vv}
 \end{frame}
 
 \begin{frame}[fragile]{El arreglo: un lock \texttt{nonReentrant}}
